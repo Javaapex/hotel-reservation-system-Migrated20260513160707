@@ -15,4 +15,7 @@ public record RoomTypeInfoReadModel(
         int roomTypeAdultCapacity,
 
         int roomTypeChildCapacity
-) {}
+) {
+        Objects.requireNonNull(roomTypePriceForNight, "roomTypePriceForNight cannot be null");
+        Objects.requireNonNull(roomTypeDescription, "roomTypeDescription cannot be null");
+        Objects.requireNonNull(roomTypeTitle, "roomTypeTitle cannot be null");}

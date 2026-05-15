@@ -75,6 +75,7 @@ public class Reservation extends AggregateRoot {
     }
 
     public void confirmCustomer(String confirmationCode) {
+        Objects.requireNonNull(confirmationCode, "confirmationCode cannot be null");
         if(!confirmationCode.equals(this.confirmationCode)) {
             throw new ConfirmationCodeIsNotValidException();
         }

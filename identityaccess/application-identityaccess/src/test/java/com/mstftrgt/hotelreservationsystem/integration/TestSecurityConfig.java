@@ -26,6 +26,8 @@ public class TestSecurityConfig {
     public AuthenticationManager authenticationManager(
             UserDetailsService userDetailsService,
             PasswordEncoder passwordEncoder) {
+        Objects.requireNonNull(passwordEncoder, "passwordEncoder cannot be null");
+        Objects.requireNonNull(userDetailsService, "userDetailsService cannot be null");
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
         provider.setUserDetailsService(userDetailsService);
         provider.setPasswordEncoder(passwordEncoder);

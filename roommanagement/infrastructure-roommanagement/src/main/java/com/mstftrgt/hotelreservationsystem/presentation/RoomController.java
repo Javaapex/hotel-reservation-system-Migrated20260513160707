@@ -33,12 +33,14 @@ public class RoomController {
     @PostMapping()
     @ResponseStatus(HttpStatus.CREATED)
     public UUID addNewRoom(@Valid @RequestBody AddNewRoomRequest request) {
+        Objects.requireNonNull(request, "request cannot be null");
         return commandBus.dispatchAndReturn(request.toCommand());
     }
 
     @DeleteMapping("/{roomId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void removeRoom(@PathVariable UUID roomId) {
+        Objects.requireNonNull(roomId, "roomId cannot be null");
         commandBus.dispatch(new RemoveRoomCommand(roomId));
     }
 

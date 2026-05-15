@@ -18,12 +18,13 @@ public class FindPaymentForReservationFakeQueryHandler implements QueryHandler<F
 
     @Override
     public PaymentReadModel handle(FindPaymentForReservationQuery query) {
+        Objects.requireNonNull(query, "query cannot be null");
         if (PAYMENT_NOT_FOUND_RESERVATION_ID.equals(query.reservationId())) {
             throw new PaymentNotFoundException();
         }
 
         return PaymentReadModel.builder()
-                .id(UUID.fromString("11111111-1111-1111-1111-111111111111"))
+                .id(UUID.fromString("11111111
                 .transactionId(UUID.fromString("11111111-1111-1111-1111-111111111111"))
                 .reservationId(UUID.fromString("11111111-1111-1111-1111-111111111111"))
                 .amount(BigDecimal.TEN)

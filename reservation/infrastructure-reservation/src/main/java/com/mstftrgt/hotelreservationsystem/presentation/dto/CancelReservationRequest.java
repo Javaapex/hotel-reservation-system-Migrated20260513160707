@@ -11,7 +11,9 @@ public record CancelReservationRequest(
         String confirmationCode
 
 ) {
+        Objects.requireNonNull(confirmationCode, "confirmationCode cannot be null");
     public CancelReservationCommand toCommand(UUID reservationId) {
+        Objects.requireNonNull(reservationId, "reservationId cannot be null");
         return CancelReservationCommand.builder()
                 .confirmationCode(confirmationCode)
                 .reservationId(reservationId)

@@ -15,6 +15,7 @@ public class CreateReservationFakeCommandHandler implements CommandHandler<Creat
 
     @Override
     public UUID handle(CreateReservationCommand command) {
+        Objects.requireNonNull(command, "command cannot be null");
         if(RESERVATION_NOT_AVAILABLE_ROOM_TYPE_ID.equals(command.roomTypeId())) {
             throw new ReservationNotAvailableException();
         }

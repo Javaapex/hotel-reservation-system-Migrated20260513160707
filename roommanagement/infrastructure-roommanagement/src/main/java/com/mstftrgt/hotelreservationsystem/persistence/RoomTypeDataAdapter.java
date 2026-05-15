@@ -25,6 +25,7 @@ public class RoomTypeDataAdapter implements RoomTypeRepository {
 
     @Override
     public void save(RoomType roomType) {
+        Objects.requireNonNull(roomType, "roomType cannot be null");
         roomTypeJpaRepository.save(RoomTypeEntity.from(roomType));
 
         roomType.getDomainEvents().forEach(publisher::publishEvent);
@@ -50,6 +51,7 @@ public class RoomTypeDataAdapter implements RoomTypeRepository {
 
     @Override
     public RoomType findByRoomId(UUID roomId) {
+        Objects.requireNonNull(roomId, "roomId cannot be null");
         UUID roomTypeId = roomJpaRepository.findRoomTypeIdByRoomId(roomId);
 
         return roomTypeJpaRepository.findById(roomTypeId)

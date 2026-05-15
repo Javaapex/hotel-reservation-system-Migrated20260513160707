@@ -16,6 +16,7 @@ public class RemoveRoomTypeCommandHandler implements VoidCommandHandler<RemoveRo
 
     @Override
     public void handle(RemoveRoomTypeCommand command) {
+        Objects.requireNonNull(command, "command cannot be null");
         RoomType roomType = roomTypeRepository.findById(command.roomTypeId())
                 .orElseThrow(() -> new RoomTypeNotFoundException(command.roomTypeId()));
 

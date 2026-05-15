@@ -16,6 +16,7 @@ public class CancelReservationCommandHandler implements VoidCommandHandler<Cance
 
     @Override
     public void handle(CancelReservationCommand command) {
+        Objects.requireNonNull(command, "command cannot be null");
         Reservation reservation = reservationRepository.findById(command.reservationId())
                 .orElseThrow(() -> new ReservationNotFoundException(command.reservationId()));
 

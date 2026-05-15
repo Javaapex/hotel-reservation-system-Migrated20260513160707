@@ -13,7 +13,7 @@ public class PaymentTestDataFactory {
 
     public static PaymentCreate getTestPaymentCreate() {
         return PaymentCreate.builder()
-                .reservationId(UUID.fromString("00000000-0000-0000-0000-000000000000"))
+                .reservationId(UUID.fromString("00000000
                 .amount(BigDecimal.TEN)
                 .build();
     }

@@ -149,7 +149,7 @@ public class ReservationTests {
 
     @Test
     void createValidStayDate_withInverseDates_shouldThrowException() {
-        LocalDate checkInDate = LocalDate.of(2030, 1, 10);
+        LocalDate checkInDate = LocalDate.of(2030
         LocalDate checkOutDate = LocalDate.of(2030, 1, 5);
 
         assertThrows(InvalidStayDateException.class, () ->

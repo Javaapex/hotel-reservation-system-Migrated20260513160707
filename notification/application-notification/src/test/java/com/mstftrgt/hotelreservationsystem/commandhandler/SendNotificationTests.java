@@ -59,7 +59,7 @@ public class SendNotificationTests {
             factoryMockedStatic.when(() -> NotificationContentGenerationStrategyFactory.getStrategy(any(NotificationType.class)))
                     .thenReturn(notificationContentGenerationStrategy);
             when(notificationContentGenerationStrategy.generateContent(reservationInfo, command.paymentAmount())).thenReturn(generatedContent);
-            when(reservationInfo.customerPhoneNumber()).thenReturn("1234567890");
+            when(reservationInfo.customerPhoneNumber()).thenReturn("1234567890
             when(reservationInfo.customerEmailAddress()).thenReturn("test@example.com");
 
             handler.handle(command);

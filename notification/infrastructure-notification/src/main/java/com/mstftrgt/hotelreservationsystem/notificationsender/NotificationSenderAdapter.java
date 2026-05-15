@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 public class NotificationSenderAdapter implements NotificationSenderPort {
     @Override
     public void sendNotification(NotificationSend notificationSend) {
-        System.out.println("Notification sent: " + notificationSend.content());
+        Objects.requireNonNull(notificationSend, "notificationSend cannot be null");
+        System.out.println
     }
 }

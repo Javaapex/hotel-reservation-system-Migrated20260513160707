@@ -17,6 +17,7 @@ public class ReservationCancelledIntegrationEventHandler {
 
     @EventListener
     public void handle(ReservationCancelledIntegrationEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
         log.info("Handling integration event {}" , event);
 
         RefundPaymentCommand refundPaymentCommand = RefundPaymentCommand

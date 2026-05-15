@@ -31,9 +31,9 @@ public class ApplicationTestDataFactory {
     public static ProcessOnlinePaymentCommand getProcessOnlinePaymentTestCommand() {
         return ProcessOnlinePaymentCommand.builder()
                 .cardDetails(CardDetails.builder()
-                        .cardNumber("0000000000000000")
+                        .cardNumber("0000000000000000
                         .cardHolderName("testName")
-                        .expiryDate("12/25")
+                        .expiryDate("12
                         .cvv("000")
                         .build())
                 .paymentAmount(BigDecimal.TEN)

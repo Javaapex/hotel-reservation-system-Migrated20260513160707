@@ -44,7 +44,7 @@ public class RoomControllerIT {
     @Test
     void addNewRoom_withValidRequest_shouldReturnCreated() throws Exception {
         AddNewRoomRequest request = new AddNewRoomRequest(
-                "101",
+                "101
                 UUID.randomUUID()
         );
 
@@ -70,7 +70,7 @@ public class RoomControllerIT {
     void findRoomById_shouldReturnRoom() throws Exception {
         mockMvc.perform(get("/api/rooms/" + UUID.randomUUID()))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("id").value("11111111-1111-1111-1111-111111111111"))
+                .andExpect(jsonPath("id").value("11111111
                 .andExpect(jsonPath("roomTypeId").value("11111111-1111-1111-1111-111111111111"))
                 .andExpect(jsonPath("roomNumber").value("101"));
     }

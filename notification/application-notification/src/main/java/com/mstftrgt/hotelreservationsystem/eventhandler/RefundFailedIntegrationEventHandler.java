@@ -18,6 +18,7 @@ public class RefundFailedIntegrationEventHandler {
 
     @EventListener
     public void handle(RefundFailedIntegrationEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
         log.info("Handling integration event {}" , event);
 
         SendNotificationCommand sendNotificationCommand = SendNotificationCommand.builder()

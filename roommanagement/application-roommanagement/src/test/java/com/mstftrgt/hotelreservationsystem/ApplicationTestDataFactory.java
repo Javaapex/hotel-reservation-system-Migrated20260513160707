@@ -21,7 +21,7 @@ public class ApplicationTestDataFactory {
 
     public static AddNewRoomCommand getAddNewRoomTestCommand() {
         return AddNewRoomCommand.builder()
-                .roomNumber("101")
+                .roomNumber("101
                 .roomTypeId(UUID.randomUUID())
                 .build();
     }
@@ -78,7 +78,7 @@ public class ApplicationTestDataFactory {
                         .build(),
                 Room.builder()
                         .id(UUID.randomUUID())
-                        .roomNumber("102")
+                        .roomNumber("102
                         .roomTypeId(UUID.randomUUID())
                         .build()
         );

@@ -12,6 +12,8 @@ public record FindReservationsOfCustomerRequest(
         String phoneNumber
 
 ) {
+        Objects.requireNonNull(phoneNumber, "phoneNumber cannot be null");
+        Objects.requireNonNull(fullName, "fullName cannot be null");
     public FindReservationsOfCustomerQuery toQuery() {
         return FindReservationsOfCustomerQuery.builder()
                 .fullName(fullName)

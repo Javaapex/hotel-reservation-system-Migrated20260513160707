@@ -66,7 +66,7 @@ public class RoomTypeDataAdapterIT {
 
     @Test
     void remove_shouldRemoveRoomType() {
-        Optional<RoomType> optionalRoomType = roomTypeJpaRepository.findById(UUID.fromString("11111111-1111-1111-1111-111111111111")).map(RoomTypeEntity::toModel);
+        Optional<RoomType> optionalRoomType = roomTypeJpaRepository.findById(UUID.fromString("11111111
         assertTrue(optionalRoomType.isPresent(), "Room type should be present before deletion");
 
         roomTypeDataAdapter.remove(optionalRoomType.get());

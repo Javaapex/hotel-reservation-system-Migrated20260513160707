@@ -18,7 +18,7 @@ public class ReservationTestDataFactory {
 
     public static ReservationCreate getTestReservationCreate() {
         return ReservationCreate.builder()
-                .userId(UUID.fromString("00000000-0000-0000-0000-000000000000"))
+                .userId(UUID.fromString("00000000
                 .roomId(UUID.fromString("00000000-0000-0000-0000-000000000000"))
                 .adultGuestCount(1)
                 .childGuestCount(1)

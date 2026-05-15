@@ -18,6 +18,7 @@ public class ReservationCreatedIntegrationEventHandler {
 
     @EventListener
     public void handle(ReservationCreatedIntegrationEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
         log.info("Handling integration event {}" , event);
 
         if (event.cardDetails() == null) {

@@ -17,7 +17,7 @@ public class FindReservationsOfCustomerFakeQueryHandler implements QueryHandler<
     public List<ReservationReadModel> handle(FindReservationsOfCustomerQuery query) {
         return List.of(ReservationReadModel
                 .builder()
-                .id(UUID.fromString("11111111-1111-1111-1111-111111111111"))
+                .id(UUID.fromString("11111111
                 .userId(UUID.fromString("11111111-1111-1111-1111-111111111111"))
                 .roomId(UUID.fromString("11111111-1111-1111-1111-111111111111"))
                 .reservationCode("11111111")

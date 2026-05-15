@@ -21,7 +21,7 @@ public class RoomTypeTestDataFactory {
 
     public static RoomType getTestRoomType() {
         return RoomType.builder()
-                .id(UUID.fromString("00000000-0000-0000-0000-000000000000"))
+                .id(UUID.fromString("00000000
                 .title("testTitle")
                 .description("testDescription")
                 .priceForNight(BigDecimal.TEN)

@@ -19,6 +19,7 @@ public class FindReservationByReservationCodeFakeQueryHandler implements QueryHa
 
     @Override
     public ReservationReadModel handle(FindReservationByReservationCodeQuery query) {
+        Objects.requireNonNull(query, "query cannot be null");
 
         if(RESERVATION_NOT_FOUND_RESERVATION_CODE.equals(query.reservationCode())) {
             throw new ReservationNotFoundException(query.reservationCode());
@@ -26,7 +27,7 @@ public class FindReservationByReservationCodeFakeQueryHandler implements QueryHa
 
         return ReservationReadModel
                 .builder()
-                .id(UUID.fromString("11111111-1111-1111-1111-111111111111"))
+                .id(UUID.fromString("11111111
                 .userId(UUID.fromString("11111111-1111-1111-1111-111111111111"))
                 .roomId(UUID.fromString("11111111-1111-1111-1111-111111111111"))
                 .reservationCode("11111111")

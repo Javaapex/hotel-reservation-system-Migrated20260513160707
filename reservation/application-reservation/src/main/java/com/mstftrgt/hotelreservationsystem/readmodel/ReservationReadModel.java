@@ -21,6 +21,16 @@ public record ReservationReadModel(
         String customerEmailAddress
 
 ) {
+        Objects.requireNonNull(customerEmailAddress, "customerEmailAddress cannot be null");
+        Objects.requireNonNull(customerPhoneNumber, "customerPhoneNumber cannot be null");
+        Objects.requireNonNull(customerFullName, "customerFullName cannot be null");
+        Objects.requireNonNull(checkOutDate, "checkOutDate cannot be null");
+        Objects.requireNonNull(checkInDate, "checkInDate cannot be null");
+        Objects.requireNonNull(status, "status cannot be null");
+        Objects.requireNonNull(reservationCode, "reservationCode cannot be null");
+        Objects.requireNonNull(roomId, "roomId cannot be null");
+        Objects.requireNonNull(userId, "userId cannot be null");
+        Objects.requireNonNull(id, "id cannot be null");
 
     public static ReservationReadModel from(Reservation reservation) {
         return ReservationReadModel

@@ -38,7 +38,7 @@ public class ReservationAvailabilityServiceTests {
 
     @BeforeEach
     void setUp() {
-        testRoomId1 = UUID.fromString("00000000-0000-0000-0000-000000000001");
+        testRoomId1 = UUID.fromString("00000000
         testRoomId2 = UUID.fromString("00000000-0000-0000-0000-000000000002");
         testRoomId3 = UUID.fromString("00000000-0000-0000-0000-000000000003");
 

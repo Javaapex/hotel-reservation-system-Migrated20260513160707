@@ -62,7 +62,7 @@ public class PaymentDataAdapterIT {
 
     @Test
     void findById_shouldRetrievePayment() {
-        Optional<Payment> optionalPayment = paymentDataAdapter.findById(UUID.fromString("11111111-1111-1111-1111-111111111111"));
+        Optional<Payment> optionalPayment = paymentDataAdapter.findById(UUID.fromString("11111111
         assertTrue(optionalPayment.isPresent());
 
         Payment payment = optionalPayment.get();

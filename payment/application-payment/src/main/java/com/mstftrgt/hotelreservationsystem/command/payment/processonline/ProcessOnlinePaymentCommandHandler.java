@@ -19,6 +19,7 @@ public class ProcessOnlinePaymentCommandHandler implements VoidCommandHandler<Pr
 
     @Override
     public void handle(ProcessOnlinePaymentCommand command) {
+        Objects.requireNonNull(command, "command cannot be null");
         Payment payment = Payment.create(buildPaymentCreate(command));
 
         try {
@@ -26,6 +27,7 @@ public class ProcessOnlinePaymentCommandHandler implements VoidCommandHandler<Pr
             payment.setTransactionId(transactionId);
             payment.markAsCompleted();
         } catch (Exception e) {
+
             payment.markAsFailed();
         }
 

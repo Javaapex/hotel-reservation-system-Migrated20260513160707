@@ -16,6 +16,7 @@ public class RollbackReservationCommandHandler implements VoidCommandHandler<Rol
 
     @Override
     public void handle(RollbackReservationCommand command) {
+        Objects.requireNonNull(command, "command cannot be null");
         Reservation reservation = reservationRepository.findById(command.reservationId())
                 .orElseThrow(() -> new ReservationNotFoundException(command.reservationId()));
 

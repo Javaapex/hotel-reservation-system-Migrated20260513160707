@@ -33,6 +33,7 @@ public class CreateReservationCommandHandler implements CommandHandler<CreateRes
 
     @Override
     public UUID handle(CreateReservationCommand command) {
+        Objects.requireNonNull(command, "command cannot be null");
         StayDate requestedStay = Reservation.createValidStayDate(command.checkInDate(), command.checkOutDate());
 
         List<UUID> roomIdsForRoomType = roomManagementFacade.findAllRoomIdsForRoomType(command.roomTypeId());

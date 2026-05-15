@@ -15,6 +15,7 @@ public class ProcessInHotelPaymentCommandHandler implements VoidCommandHandler<P
 
     @Override
     public void handle(ProcessInHotelPaymentCommand command) {
+        Objects.requireNonNull(command, "command cannot be null");
         Payment payment = Payment.create(buildPaymentCreate(command));
 
         payment.markAsCompleted();

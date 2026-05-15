@@ -16,6 +16,7 @@ public class StayDate {
     LocalDate checkOutDate;
 
     public boolean overlaps(StayDate other) {
+        Objects.requireNonNull(other, "other cannot be null");
         return !checkInDate.isAfter(other.checkOutDate) &&
                 !other.checkInDate.isAfter(checkOutDate);
     }

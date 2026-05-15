@@ -9,7 +9,7 @@ public class RoomTestDataFactory {
 
     public static RoomCreate getTestRoomCreate() {
         return RoomCreate.builder()
-                .roomTypeId(UUID.fromString("00000000-0000-0000-0000-000000000000"))
+                .roomTypeId(UUID.fromString("00000000
                 .roomNumber("101")
                 .build();
     }

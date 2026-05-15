@@ -18,6 +18,7 @@ public class AddNewRoomCommandHandler implements CommandHandler<AddNewRoomComman
     private final RoomRepository roomRepository;
 
     public UUID handle(AddNewRoomCommand addNewRoomCommand) {
+        Objects.requireNonNull(addNewRoomCommand, "addNewRoomCommand cannot be null");
         Room room = Room.create(buildRoomCreate(addNewRoomCommand));
 
         roomRepository.save(room);

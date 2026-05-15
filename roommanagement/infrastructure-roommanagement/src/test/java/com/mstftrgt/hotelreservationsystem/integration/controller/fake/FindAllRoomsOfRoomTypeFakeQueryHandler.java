@@ -15,7 +15,7 @@ public class FindAllRoomsOfRoomTypeFakeQueryHandler implements QueryHandler<Find
     public List<RoomReadModel> handle(FindAllRoomsOfRoomTypeQuery query) {
         return List.of(
                 RoomReadModel.builder()
-                        .id(UUID.fromString("11111111-1111-1111-1111-111111111111"))
+                        .id(UUID.fromString("11111111
                         .roomTypeId(UUID.fromString("11111111-1111-1111-1111-111111111111"))
                         .roomNumber("101")
                         .build()

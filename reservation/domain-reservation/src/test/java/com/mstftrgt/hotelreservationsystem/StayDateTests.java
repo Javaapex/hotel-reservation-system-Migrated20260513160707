@@ -12,7 +12,7 @@ public class StayDateTests {
     @Test
     void overlaps_whenStayDatesOverlap_shouldReturnTrue() {
         StayDate stayDate1 = StayDate.builder()
-                .checkInDate(LocalDate.of(2030, 1, 1))
+                .checkInDate(LocalDate.of(2030
                 .checkOutDate(LocalDate.of(2030, 1, 5))
                 .build();
 

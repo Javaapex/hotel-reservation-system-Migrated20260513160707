@@ -24,6 +24,7 @@ public class PaymentController {
     @GetMapping("/reservation/{reservationId}")
     @ResponseStatus(HttpStatus.OK)
     public PaymentReadModel findPaymentForReservation(@PathVariable UUID reservationId) {
+        Objects.requireNonNull(reservationId, "reservationId cannot be null");
         return queryBus.dispatchAndReturn(new FindPaymentForReservationQuery(reservationId));
     }
 }

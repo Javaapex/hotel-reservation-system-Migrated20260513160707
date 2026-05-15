@@ -44,7 +44,7 @@ public class RoomDataAdapterIT {
     void save_shouldPersistRoom() {
         Room room = Room.builder()
                 .id(UUID.randomUUID())
-                .roomTypeId(UUID.fromString("11111111-1111-1111-1111-111111111111"))
+                .roomTypeId(UUID.fromString("11111111
                 .roomNumber("1")
                 .build();
 

@@ -10,6 +10,7 @@ import java.util.UUID;
 public class AddNewRoomFakeCommandHandler implements CommandHandler<AddNewRoomCommand, UUID> {
     @Override
     public UUID handle(AddNewRoomCommand command) {
+        Objects.requireNonNull(command, "command cannot be null");
         return UUID.randomUUID();
     }
 }

@@ -39,6 +39,7 @@ public class ReservationController {
     @PostMapping("/create-online")
     @ResponseStatus(HttpStatus.CREATED)
     public UUID createOnlineReservation(@Valid @RequestBody CreateOnlineReservationRequest request) {
+        Objects.requireNonNull(request, "request cannot be null");
         return commandBus.dispatchAndReturn(request.toCommand());
     }
 
@@ -51,6 +52,7 @@ public class ReservationController {
     @PutMapping("{reservationId}/cancel")
     @ResponseStatus(HttpStatus.OK)
     public void cancelReservation(@PathVariable UUID reservationId, @Valid @RequestBody CancelReservationRequest request) {
+        Objects.requireNonNull(reservationId, "reservationId cannot be null");
         commandBus.dispatch(request.toCommand(reservationId));
     }
 
@@ -88,6 +90,7 @@ public class ReservationController {
     @GetMapping("{reservationCode}")
     @ResponseStatus(HttpStatus.OK)
     public ReservationReadModel findByReservationCode(@PathVariable String reservationCode) {
+        Objects.requireNonNull(reservationCode, "reservationCode cannot be null");
         return queryBus.dispatchAndReturn(new FindReservationByReservationCodeQuery(reservationCode));
     }
 }

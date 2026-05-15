@@ -13,12 +13,15 @@ import java.util.UUID;
 public class PaymentGatewayFakeAdapter implements PaymentGatewayPort {
     @Override
     public UUID pay(BigDecimal amount, CardDetails cardDetails) {
+        Objects.requireNonNull(cardDetails, "cardDetails cannot be null");
+        Objects.requireNonNull(amount, "amount cannot be null");
         log.info("PaymentGatewayAdapter.pay() called with amount: {} and cardDetails: {}", amount, cardDetails);
         return UUID.randomUUID();
     }
 
     @Override
     public void initiateRefund(UUID transactionId) {
+        Objects.requireNonNull(transactionId, "transactionId cannot be null");
         log.info("PaymentGatewayAdapter.initiateRefund() called with transactionId: {}", transactionId);
     }
 }

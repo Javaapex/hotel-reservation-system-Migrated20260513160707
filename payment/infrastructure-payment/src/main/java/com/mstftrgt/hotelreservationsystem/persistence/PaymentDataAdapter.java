@@ -20,6 +20,7 @@ public class PaymentDataAdapter implements PaymentRepository {
 
     @Override
     public void save(Payment payment) {
+        Objects.requireNonNull(payment, "payment cannot be null");
         paymentJpaRepository.save(PaymentEntity.from(payment));
 
         payment.getDomainEvents().forEach(publisher::publishEvent);

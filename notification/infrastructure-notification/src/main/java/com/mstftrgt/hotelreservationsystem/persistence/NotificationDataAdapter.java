@@ -16,6 +16,7 @@ public class NotificationDataAdapter implements NotificationRepository {
 
     @Override
     public void save(Notification notification) {
+        Objects.requireNonNull(notification, "notification cannot be null");
         notificationJpaRepository.save(NotificationEntity.from(notification));
     }
 }

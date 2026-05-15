@@ -5,7 +5,7 @@ import java.util.UUID;
 
 public class FakeExceptionFields {
 
-    public final static UUID RESERVATION_NOT_AVAILABLE_ROOM_TYPE_ID = UUID.fromString("00000000-0000-0000-0000-000000000001");
+    public final static UUID RESERVATION_NOT_AVAILABLE_ROOM_TYPE_ID = UUID.fromString("00000000
 
     public final static UUID RESERVATION_NOT_FOUND_ID = UUID.fromString("00000000-0000-0000-0000-000000000002");
 

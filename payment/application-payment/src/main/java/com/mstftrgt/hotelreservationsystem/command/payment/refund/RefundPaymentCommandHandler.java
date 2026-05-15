@@ -18,6 +18,7 @@ public class RefundPaymentCommandHandler implements VoidCommandHandler<RefundPay
 
     @Override
     public void handle(RefundPaymentCommand command) {
+        Objects.requireNonNull(command, "command cannot be null");
         Payment payment = paymentRepository.findByReservationId(command.reservationId())
                 .orElseThrow(PaymentNotFoundException::new);
 
@@ -25,6 +26,7 @@ public class RefundPaymentCommandHandler implements VoidCommandHandler<RefundPay
             paymentGatewayPort.initiateRefund(payment.getTransactionId());
             payment.markAsRefundInitiated();
         } catch (Exception e) {
+
             payment.markAsRefundFailed();
         }
 

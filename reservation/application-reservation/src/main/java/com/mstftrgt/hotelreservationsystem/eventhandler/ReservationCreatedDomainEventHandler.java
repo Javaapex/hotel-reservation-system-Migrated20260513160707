@@ -17,6 +17,7 @@ public class ReservationCreatedDomainEventHandler {
 
     @EventListener
     public void handleEvent(ReservationCreatedDomainEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
         log.info("Handling domain event: {}", event);
 
         ReservationCreatedIntegrationEvent reservationCreatedIntegrationEvent = ReservationCreatedIntegrationEvent

@@ -15,6 +15,8 @@ public record AddNewRoomRequest(
         UUID roomTypeId
 
 ) {
+        Objects.requireNonNull(roomTypeId, "roomTypeId cannot be null");
+        Objects.requireNonNull(roomNumber, "roomNumber cannot be null");
     public AddNewRoomCommand toCommand() {
         return AddNewRoomCommand.builder()
                 .roomNumber(roomNumber)

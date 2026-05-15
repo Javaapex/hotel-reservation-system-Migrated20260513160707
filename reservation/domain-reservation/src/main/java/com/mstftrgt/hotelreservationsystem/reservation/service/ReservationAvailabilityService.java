@@ -19,6 +19,8 @@ public class ReservationAvailabilityService {
 
 
     public UUID findAvailableRoomToReserveForStayDate(List<UUID> roomIds, StayDate requestedStay) {
+        Objects.requireNonNull(requestedStay, "requestedStay cannot be null");
+        Objects.requireNonNull(roomIds, "roomIds cannot be null");
         return roomIds
                 .stream()
                 .filter(roomId -> isReservationAvailable(roomId, requestedStay))

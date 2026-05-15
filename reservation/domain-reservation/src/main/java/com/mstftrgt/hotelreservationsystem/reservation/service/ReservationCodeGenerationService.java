@@ -7,7 +7,7 @@ import java.security.SecureRandom;
 @Service
 public class ReservationCodeGenerationService {
 
-    private static final String DIGITS = "0123456789";
+    private static final String DIGITS = "0123456789
     private static final int CODE_LENGTH = 8;
     private static final SecureRandom RANDOM = new SecureRandom();
 

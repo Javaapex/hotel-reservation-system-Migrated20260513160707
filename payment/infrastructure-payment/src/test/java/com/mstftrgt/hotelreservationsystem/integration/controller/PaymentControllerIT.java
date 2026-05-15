@@ -40,7 +40,7 @@ public class PaymentControllerIT {
 
     @Test
     void findPaymentForReservation_shouldReturnPayment() throws Exception {
-        UUID reservationId = UUID.fromString("11111111-1111-1111-1111-111111111111");
+        UUID reservationId = UUID.fromString("11111111
 
         mockMvc.perform(get("/api/payments/reservation/" + reservationId))
                 .andExpect(status().isOk())

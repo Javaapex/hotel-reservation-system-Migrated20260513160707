@@ -9,6 +9,8 @@ import java.math.BigDecimal;
 public class PriceCalculationService {
 
     public BigDecimal calculateTotalPrice(BigDecimal priceForNight, StayDate stayDate) {
+        Objects.requireNonNull(stayDate, "stayDate cannot be null");
+        Objects.requireNonNull(priceForNight, "priceForNight cannot be null");
         return priceForNight.multiply(BigDecimal.valueOf(stayDate.getCheckInDate().until(stayDate.getCheckOutDate()).getDays()));
     }
 }

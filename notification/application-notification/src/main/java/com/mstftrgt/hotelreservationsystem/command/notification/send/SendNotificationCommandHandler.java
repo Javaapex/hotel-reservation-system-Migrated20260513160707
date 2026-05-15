@@ -25,6 +25,7 @@ public class SendNotificationCommandHandler implements VoidCommandHandler<SendNo
 
     @Override
     public void handle(SendNotificationCommand command) {
+        Objects.requireNonNull(command, "command cannot be null");
         ReservationInfoContract reservationInfo = reservationFacade.findReservationById(command.reservationId());
 
         NotificationContentGenerationStrategy strategy =

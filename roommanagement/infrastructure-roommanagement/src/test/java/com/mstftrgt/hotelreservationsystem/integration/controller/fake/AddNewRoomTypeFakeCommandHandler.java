@@ -11,6 +11,7 @@ public class AddNewRoomTypeFakeCommandHandler implements CommandHandler<AddNewRo
 
     @Override
     public UUID handle(AddNewRoomTypeCommand command) {
+        Objects.requireNonNull(command, "command cannot be null");
         return UUID.randomUUID();
     }
 }

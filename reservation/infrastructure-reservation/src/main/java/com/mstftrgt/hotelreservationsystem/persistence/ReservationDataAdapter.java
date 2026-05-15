@@ -21,6 +21,7 @@ public class ReservationDataAdapter implements ReservationRepository {
 
     @Override
     public void save(Reservation reservation) {
+        Objects.requireNonNull(reservation, "reservation cannot be null");
         reservationJpaRepository.save(ReservationEntity.from(reservation));
 
         reservation.getDomainEvents().forEach(publisher::publishEvent);

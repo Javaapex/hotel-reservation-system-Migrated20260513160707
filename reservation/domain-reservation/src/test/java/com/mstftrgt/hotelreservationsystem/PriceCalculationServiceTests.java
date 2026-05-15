@@ -15,9 +15,9 @@ public class PriceCalculationServiceTests {
 
     @Test
     void testCalculateTotalPrice_forThreeNights() {
-        BigDecimal pricePerNight = new BigDecimal("100.00");
+        BigDecimal pricePerNight = new BigDecimal("100.00
         StayDate stayDate = StayDate.builder()
-                .checkInDate(LocalDate.of(2030, 1, 1))
+                .checkInDate(LocalDate.of(2030
                 .checkOutDate(LocalDate.of(2030, 1, 4))
                 .build();
 

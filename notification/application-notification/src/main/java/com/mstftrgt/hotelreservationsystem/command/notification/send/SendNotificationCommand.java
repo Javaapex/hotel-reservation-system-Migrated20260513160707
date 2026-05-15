@@ -14,6 +14,7 @@ public record SendNotificationCommand(UUID reservationId, NotificationType notif
                                       BigDecimal paymentAmount) implements Command {
 
     public NotificationCreate toNotificationCreateWith(String content) {
+        Objects.requireNonNull(content, "content cannot be null");
         return NotificationCreate.builder()
                 .reservationId(reservationId)
                 .content(content)

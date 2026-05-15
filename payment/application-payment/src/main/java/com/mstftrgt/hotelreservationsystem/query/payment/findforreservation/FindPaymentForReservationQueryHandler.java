@@ -15,6 +15,7 @@ public class FindPaymentForReservationQueryHandler implements QueryHandler<FindP
 
     @Override
     public PaymentReadModel handle(FindPaymentForReservationQuery query) {
+        Objects.requireNonNull(query, "query cannot be null");
         return paymentRepository.findByReservationId(query.reservationId()).map(PaymentReadModel::from)
                 .orElseThrow(PaymentNotFoundException::new);
     }

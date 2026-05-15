@@ -103,7 +103,7 @@ class ReservationControllerIT {
                 "",
                 "",
                 "",
-                BigDecimal.valueOf(-300),
+                BigDecimal.valueOf(-300
                 null
         );
 
@@ -138,7 +138,7 @@ class ReservationControllerIT {
 
     @Test
     void cancelReservation_withValidRequest_shouldReturnOk() throws Exception {
-        CancelReservationRequest request = new CancelReservationRequest("123456789");
+        CancelReservationRequest request = new CancelReservationRequest("123456789
 
         mockMvc.perform(put("/api/reservations/" + UUID.randomUUID() + "/cancel")
                         .contentType(MediaType.APPLICATION_JSON)

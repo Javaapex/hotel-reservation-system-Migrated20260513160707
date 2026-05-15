@@ -36,12 +36,14 @@ public class RoomTypeController {
     @PostMapping()
     @ResponseStatus(HttpStatus.CREATED)
     public UUID addNewRoomType(@Valid @RequestBody AddNewRoomTypeRequest request) {
+        Objects.requireNonNull(request, "request cannot be null");
         return commandBus.dispatchAndReturn(request.toCommand());
     }
 
     @PutMapping("/{roomTypeId}")
     @ResponseStatus(HttpStatus.OK)
     public void modifyRoomType(@PathVariable UUID roomTypeId, @Valid @RequestBody ModifyRoomTypeRequest request) {
+        Objects.requireNonNull(roomTypeId, "roomTypeId cannot be null");
         commandBus.dispatch(request.toCommand(roomTypeId));
     }
 

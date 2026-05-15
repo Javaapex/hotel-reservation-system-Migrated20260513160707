@@ -38,6 +38,7 @@ public class RoomType extends AggregateRoot {
     }
 
     public void modify(RoomTypeModify roomTypeModify) {
+        Objects.requireNonNull(roomTypeModify, "roomTypeModify cannot be null");
         this.title = roomTypeModify.title();
         this.description = roomTypeModify.description();
         this.priceForNight = roomTypeModify.priceForNight();

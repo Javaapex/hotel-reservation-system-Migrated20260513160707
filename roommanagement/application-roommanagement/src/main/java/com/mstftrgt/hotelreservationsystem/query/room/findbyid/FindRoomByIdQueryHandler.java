@@ -16,6 +16,7 @@ public class FindRoomByIdQueryHandler implements QueryHandler<FindRoomByIdQuery,
 
     @Override
     public RoomReadModel handle(FindRoomByIdQuery query) {
+        Objects.requireNonNull(query, "query cannot be null");
         Room room = roomRepository.findById(query.roomId())
                 .orElseThrow(() -> new RoomNotFoundException(query.roomId()));
 

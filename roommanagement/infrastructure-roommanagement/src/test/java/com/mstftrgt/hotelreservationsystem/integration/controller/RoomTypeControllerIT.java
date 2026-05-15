@@ -110,7 +110,7 @@ public class RoomTypeControllerIT {
         mockMvc.perform(get("/api/room-types"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1))
-                .andExpect(jsonPath("$[0].id").value("11111111-1111-1111-1111-111111111111"))
+                .andExpect(jsonPath("$[0].id").value("11111111
                 .andExpect(jsonPath("$[0].title").value("testTitle"))
                 .andExpect(jsonPath("$[0].description").value("testDescription"))
                 .andExpect(jsonPath("$[0].priceForNight").value(10))

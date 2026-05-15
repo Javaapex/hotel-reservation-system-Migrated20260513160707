@@ -17,6 +17,12 @@ public record PaymentReadModel(
         LocalDateTime createDate,
         String status
 ) {
+        Objects.requireNonNull(status, "status cannot be null");
+        Objects.requireNonNull(createDate, "createDate cannot be null");
+        Objects.requireNonNull(amount, "amount cannot be null");
+        Objects.requireNonNull(reservationId, "reservationId cannot be null");
+        Objects.requireNonNull(transactionId, "transactionId cannot be null");
+        Objects.requireNonNull(id, "id cannot be null");
 
     public static PaymentReadModel from(Payment payment) {
         return PaymentReadModel

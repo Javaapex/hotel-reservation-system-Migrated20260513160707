@@ -29,6 +29,7 @@ public class AuthService {
 
     @Transactional
     public AuthResponse register(RegisterRequest request) {
+        Objects.requireNonNull(request, "request cannot be null");
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new AuthenticationException("Email already in use");
         }

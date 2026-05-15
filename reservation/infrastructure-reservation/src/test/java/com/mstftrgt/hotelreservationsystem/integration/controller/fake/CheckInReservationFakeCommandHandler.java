@@ -18,6 +18,7 @@ public class CheckInReservationFakeCommandHandler implements VoidCommandHandler<
 
     @Override
     public void handle(CheckInReservationCommand command) {
+        Objects.requireNonNull(command, "command cannot be null");
 
         if (RESERVATION_NOT_FOUND_ID.equals(command.reservationId())) {
             throw new ReservationNotFoundException(command.reservationId());

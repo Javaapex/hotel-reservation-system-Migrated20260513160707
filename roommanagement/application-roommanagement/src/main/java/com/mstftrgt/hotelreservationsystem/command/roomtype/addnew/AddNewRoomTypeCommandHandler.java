@@ -17,6 +17,7 @@ public class AddNewRoomTypeCommandHandler implements CommandHandler<AddNewRoomTy
 
     @Override
     public UUID handle(AddNewRoomTypeCommand command) {
+        Objects.requireNonNull(command, "command cannot be null");
         RoomType roomType = RoomType.create(buildRoomTypeCreate(command));
 
         roomTypeRepository.save(roomType);

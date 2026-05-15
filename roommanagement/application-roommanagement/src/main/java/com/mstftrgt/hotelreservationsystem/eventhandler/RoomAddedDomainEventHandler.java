@@ -18,6 +18,7 @@ public class RoomAddedDomainEventHandler {
 
     @EventListener
     public void handleEvent(RoomAddedDomainEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
         log.info("Handling domain event: {}", event);
 
         RoomType roomType = roomTypeRepository.findById(event.roomTypeId())

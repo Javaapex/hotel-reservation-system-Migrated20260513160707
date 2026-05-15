@@ -12,6 +12,7 @@ public class RemoveRoomTypeFakeCommandHandler implements VoidCommandHandler<Remo
 
     @Override
     public void handle(RemoveRoomTypeCommand command) {
+        Objects.requireNonNull(command, "command cannot be null");
         if(ROOM_TYPE_NOT_FOUND_ID.equals(command.roomTypeId())) {
             throw new RoomTypeNotFoundException(command.roomTypeId());
         }

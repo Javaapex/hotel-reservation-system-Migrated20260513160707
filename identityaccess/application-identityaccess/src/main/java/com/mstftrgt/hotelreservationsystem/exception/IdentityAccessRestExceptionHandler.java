@@ -19,6 +19,7 @@ public class IdentityAccessRestExceptionHandler {
     @ExceptionHandler(AuthenticationException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public ErrorResponse handle(AuthenticationException ex) {
+        Objects.requireNonNull(ex, "ex cannot be null");
         return new ErrorResponse(ex.getMessage());
     }
 

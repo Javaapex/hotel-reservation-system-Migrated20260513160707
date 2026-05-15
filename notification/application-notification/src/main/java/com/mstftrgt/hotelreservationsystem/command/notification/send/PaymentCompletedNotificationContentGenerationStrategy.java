@@ -9,6 +9,8 @@ public class PaymentCompletedNotificationContentGenerationStrategy implements No
 
     @Override
     public String generateContent(ReservationInfoContract reservationInfo, BigDecimal paymentAmount) {
+        Objects.requireNonNull(paymentAmount, "paymentAmount cannot be null");
+        Objects.requireNonNull(reservationInfo, "reservationInfo cannot be null");
         return String.format(
                 "Dear %s,\n\n" +
                 "Your payment of $%.2f has been successfully processed. Your reservation at Imaginary Hotel is confirmed!\n\n" +

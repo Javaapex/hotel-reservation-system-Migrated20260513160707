@@ -15,13 +15,14 @@ public class FindRoomByIdFakeQueryHandler implements QueryHandler<FindRoomByIdQu
 
     @Override
     public RoomReadModel handle(FindRoomByIdQuery query) {
+        Objects.requireNonNull(query, "query cannot be null");
 
         if(ROOM_NOT_FOUND_ID.equals(query.roomId())) {
             throw new RoomNotFoundException(query.roomId());
         }
 
         return RoomReadModel.builder()
-                .id(UUID.fromString("11111111-1111-1111-1111-111111111111"))
+                .id(UUID.fromString("11111111
                 .roomTypeId(UUID.fromString("11111111-1111-1111-1111-111111111111"))
                 .roomNumber("101")
                 .build();

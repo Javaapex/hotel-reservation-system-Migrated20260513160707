@@ -9,6 +9,8 @@ public class RefundInitiatedNotificationContentGenerationStrategy implements Not
 
     @Override
     public String generateContent(ReservationInfoContract reservationInfo, BigDecimal paymentAmount) {
+        Objects.requireNonNull(paymentAmount, "paymentAmount cannot be null");
+        Objects.requireNonNull(reservationInfo, "reservationInfo cannot be null");
         return String.format(
                         "Dear %s,\n\n" +
                         "We have initiated a refund of $%.2f for your reservation (%s) at Imaginary Hotel. " +

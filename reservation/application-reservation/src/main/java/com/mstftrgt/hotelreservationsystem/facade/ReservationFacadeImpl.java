@@ -20,6 +20,7 @@ public class ReservationFacadeImpl implements ReservationFacade {
 
     @Override
     public ReservationInfoContract findReservationById(UUID reservationId) {
+        Objects.requireNonNull(reservationId, "reservationId cannot be null");
         Reservation reservation = reservationRepository.findById(reservationId)
                 .orElseThrow(() -> new ReservationNotFoundException(reservationId));
 

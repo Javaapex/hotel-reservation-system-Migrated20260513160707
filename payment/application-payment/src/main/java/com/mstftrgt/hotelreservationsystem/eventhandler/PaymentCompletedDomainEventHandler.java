@@ -17,6 +17,7 @@ public class PaymentCompletedDomainEventHandler {
 
     @EventListener
     public void handleEvent(PaymentCompletedDomainEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
         log.info("Handling domain event: {}", event);
 
         PaymentCompletedIntegrationEvent paymentCompletedIntegrationEvent = PaymentCompletedIntegrationEvent.builder()

@@ -10,4 +10,7 @@ public record NotificationCreate(
         UUID reservationId,
         String content,
         NotificationType type) {
+        Objects.requireNonNull(type, "type cannot be null");
+        Objects.requireNonNull(content, "content cannot be null");
+        Objects.requireNonNull(reservationId, "reservationId cannot be null");
 }

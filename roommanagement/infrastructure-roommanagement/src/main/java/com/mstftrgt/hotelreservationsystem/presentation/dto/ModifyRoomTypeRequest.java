@@ -29,6 +29,7 @@ public record ModifyRoomTypeRequest(
 
 ) {
     public ModifyRoomTypeCommand toCommand(UUID roomTypeId) {
+        Objects.requireNonNull(roomTypeId, "roomTypeId cannot be null");
         return ModifyRoomTypeCommand.builder()
                 .roomTypeId(roomTypeId)
                 .title(title)

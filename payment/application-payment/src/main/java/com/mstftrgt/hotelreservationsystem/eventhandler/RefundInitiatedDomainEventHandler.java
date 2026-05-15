@@ -17,6 +17,7 @@ public class RefundInitiatedDomainEventHandler {
 
     @EventListener
     public void handleEvent(RefundInitiatedDomainEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
         log.info("Handling domain event: {}", event);
 
         RefundInitiatedIntegrationEvent refundInitiatedIntegrationEvent = RefundInitiatedIntegrationEvent

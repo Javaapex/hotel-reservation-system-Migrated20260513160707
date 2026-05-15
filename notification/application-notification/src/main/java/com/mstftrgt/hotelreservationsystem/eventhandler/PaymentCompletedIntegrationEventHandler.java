@@ -18,6 +18,7 @@ public class PaymentCompletedIntegrationEventHandler {
 
     @EventListener
     public void handle(PaymentCompletedIntegrationEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
         log.info("Handling integration event {}" , event);
 
         SendNotificationCommand sendNotificationCommand = SendNotificationCommand.builder()

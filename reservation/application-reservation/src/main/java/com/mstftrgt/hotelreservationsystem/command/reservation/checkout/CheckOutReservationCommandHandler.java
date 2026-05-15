@@ -16,6 +16,7 @@ public class CheckOutReservationCommandHandler implements VoidCommandHandler<Che
 
     @Override
     public void handle(CheckOutReservationCommand command) {
+        Objects.requireNonNull(command, "command cannot be null");
         Reservation reservation = reservationRepository.findById(command.reservationId())
                 .orElseThrow(() -> new ReservationNotFoundException(command.reservationId()));
 

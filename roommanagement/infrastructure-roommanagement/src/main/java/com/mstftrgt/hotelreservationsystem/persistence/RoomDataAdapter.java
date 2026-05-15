@@ -21,6 +21,7 @@ public class RoomDataAdapter implements RoomRepository {
 
     @Override
     public void save(Room room) {
+        Objects.requireNonNull(room, "room cannot be null");
         roomJpaRepository.save(RoomEntity.from(room));
 
         room.getDomainEvents().forEach(publisher::publishEvent);

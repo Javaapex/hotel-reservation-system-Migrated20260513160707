@@ -9,9 +9,11 @@ public class RefundFailedNotificationContentGenerationStrategy implements Notifi
 
     @Override
     public String generateContent(ReservationInfoContract reservationInfo, BigDecimal paymentAmount) {
+        Objects.requireNonNull(paymentAmount, "paymentAmount cannot be null");
+        Objects.requireNonNull(reservationInfo, "reservationInfo cannot be null");
         return String.format("Dear %s,\n\n" +
                              "We were unable to process the refund for your reservation (%s). " +
-                             "Please contact our hotel directly at +0212 987 65 43 to resolve this issue.\n\n" +
+                             "Please contact our hotel directly at +0212
                              "We apologize for any inconvenience.",
                 reservationInfo.customerFullName(),
                 reservationInfo.reservationCode());

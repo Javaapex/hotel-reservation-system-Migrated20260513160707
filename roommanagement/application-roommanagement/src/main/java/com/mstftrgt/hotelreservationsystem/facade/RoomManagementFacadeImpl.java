@@ -21,6 +21,7 @@ public class RoomManagementFacadeImpl implements RoomManagementFacade {
 
     @Override
     public RoomTypeContract findRoomTypeByRoomId(UUID roomId) {
+        Objects.requireNonNull(roomId, "roomId cannot be null");
         return buildRoomTypeContract(roomTypeRepository.findByRoomId(roomId));
     }
 

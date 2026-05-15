@@ -31,12 +31,12 @@ public class ApplicationTestDataFactory {
     public static CreateReservationCommand getCreateReservationTestCommand() {
         return CreateReservationCommand.builder()
                 .roomTypeId(UUID.randomUUID())
-                .checkInDate(LocalDate.of(2030, 1, 1))
+                .checkInDate(LocalDate.of(2030
                 .checkOutDate(LocalDate.of(2030, 1, 5))
                 .adultGuestCount(2)
                 .childGuestCount(1)
                 .cardDetails(CardDetails.builder()
-                        .cardNumber("0000000000000000")
+                        .cardNumber("0000000000000000
                         .cardHolderName("testName")
                         .expiryDate("12/25")
                         .cvv("000")

@@ -17,6 +17,7 @@ public class ReservationCancelledDomainEventHandler {
 
     @EventListener
     public void handleEvent(ReservationCancelledDomainEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
         log.info("Handling domain event: {}", event);
 
         ReservationCancelledIntegrationEvent reservationCancelledIntegrationEvent = ReservationCancelledIntegrationEvent

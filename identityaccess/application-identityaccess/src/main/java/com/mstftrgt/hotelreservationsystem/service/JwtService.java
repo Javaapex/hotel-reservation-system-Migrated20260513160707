@@ -26,6 +26,7 @@ public class JwtService {
     private long jwtExpiration;
 
     public String extractUsername(String token) {
+        Objects.requireNonNull(token, "token cannot be null");
         return extractClaim(token, Claims::getSubject);
     }
 
@@ -34,7 +35,12 @@ public class JwtService {
         return claimsResolver.apply(claims);
     }
 
-    public String generateToken(UserDetails userDetails) {
+    public String generateToken(
+            Map<String, Object> extraClaims,
+            UserDetails userDetails
+    ) {
+        Objects.requireNonNull(extraClaims, "extraClaims cannot be null");
+        Objects.requireNonNull(userDetails, "userDetails cannot be null");
         return generateToken(new HashMap<>(), userDetails);
     }
 
